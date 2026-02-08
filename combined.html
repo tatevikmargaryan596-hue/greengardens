@@ -1,0 +1,401 @@
+﻿<!doctype html>
+<html lang="hy">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Խելացի Ջերմոց — Միասնական էջ</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;700&family=Marcellus&display=swap");
+
+    :root {
+      --bg: #f6f8f4;
+      --bg-deep: #e6efe4;
+      --text: #1c2a1f;
+      --muted: #4b5b4f;
+      --brand: #3e7a4a;
+      --brand-dark: #245332;
+      --accent: #d9b75f;
+      --white: #ffffff;
+      --shadow: 0 24px 60px rgba(20, 42, 25, 0.12);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Manrope", "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #eef3ea 0%, #f8faf6 45%, #eef3ea 100%);
+      color: var(--text);
+      animation: pageFade 0.6s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes softGlow {
+      0% { box-shadow: 0 0 0 rgba(62, 122, 74, 0); }
+      100% { box-shadow: 0 18px 40px rgba(62, 122, 74, 0.18); }
+    }
+
+    .page { min-height: 100vh; overflow-x: hidden; }
+
+    h1, h2, h3, h4 {
+      font-family: "Marcellus", "Times New Roman", serif;
+      font-weight: 400;
+      margin: 0 0 16px;
+    }
+
+    p { margin: 0 0 16px; line-height: 1.65; color: var(--muted); }
+
+    a { text-decoration: none; color: inherit; }
+    a:hover { color: var(--brand); }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(16px);
+      background: rgba(246, 248, 244, 0.9);
+      z-index: 10;
+      border-bottom: 1px solid rgba(60, 90, 65, 0.1);
+    }
+
+    .topline {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding: 18px 6vw;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--brand) 0%, #7ab15b 100%);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+    }
+
+    .brand-text { text-transform: lowercase; font-weight: 600; letter-spacing: 0.4px; }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      font-size: 16px;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .nav-link {
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.2s ease;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .nav-link:hover { background: rgba(62, 122, 74, 0.12); transform: translateY(-1px); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .button-link {
+      border: 1px solid rgba(62, 122, 74, 0.3);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button-link:hover { transform: translateY(-1px); }
+
+    .button-link.solid {
+      background: var(--brand);
+      color: white;
+      box-shadow: 0 14px 30px rgba(62, 122, 74, 0.28);
+      border: none;
+    }
+
+    .button-link.ghost { background: transparent; color: var(--brand-dark); }
+
+    .section {
+      padding: 50px 6vw 80px;
+      animation: riseIn 0.7s ease both;
+    }
+    .section.light { background: var(--bg); }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+
+    .home-hero { display: grid; gap: 18px; }
+    .home-title { font-size: clamp(34px, 4vw, 56px); color: var(--brand); letter-spacing: 1px; }
+
+    .home-image {
+      height: 320px;
+      width: 100%;
+      border-radius: var(--radius);
+      background-image: url("https://upload.wikimedia.org/wikipedia/commons/9/9a/Botanical_Garden_V.L._Komarov_Botanical_Institute.jpg");
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 28px; }
+
+    .garden-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: grid;
+      animation: riseIn 0.7s ease both;
+    }
+
+    .garden-card:hover { animation: softGlow 0.4s ease forwards; transform: translateY(-2px); }
+
+    .garden-image { height: 180px; background-size: cover; background-position: center; }
+    .garden-image.photo-crisp {
+      filter: saturate(1.05) contrast(1.05);
+    }
+
+    .image-a {
+      background-image: linear-gradient(120deg, rgba(62, 122, 74, 0.8), rgba(217, 183, 95, 0.6)),
+        url("https://chatgpt.com/backend-api/estuary/content?id=file_0000000071b871f5b421e1cb45357948&ts=491826&p=fs&cid=1&sig=62932648d7c3682e27431c4cd648eb70e9d135867005139350000000000bcb5b6dfad7e5c1&v=0");
+    }
+
+    .image-b {
+      background-image: linear-gradient(120deg, rgba(36, 83, 50, 0.85), rgba(122, 177, 91, 0.6)),
+        url("https://www.zonosistem.com/web/image/product.template/4504/image");
+    }
+
+    .garden-body { padding: 20px; }
+    .meta { font-size: 14px; }
+
+    .value-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin-top: 24px; }
+    .value-card { background: white; padding: 20px; border-radius: var(--radius); box-shadow: var(--shadow); display: grid; gap: 8px; }
+
+    .value-icon { width: 56px; height: 56px; border-radius: 14px; margin-bottom: 8px; background-size: cover; background-position: center; box-shadow: var(--shadow); }
+    .value-icon.icon-home { background-image: url("https://medinstitute.com.cy/wp-content/uploads/2023/01/ozaneterapy_img1.png"); }
+    .value-icon.icon-pro { background-image: url("https://chatgpt.com/backend-api/estuary/content?id=file_0000000071b871f5b421e1cb45357948&ts=491826&p=fs&cid=1&sig=62932648d7c3682e27431c4cd648eb70e9d135867005139350000000000bcb5b6dfad7e5c1&v=0"); }
+    .value-icon.icon-industry { background-image: url("https://www.zonosistem.com/web/image/product.template/4504/image"); }
+
+    .photo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 20px; }
+    .photo-grid img { width: 100%; height: 200px; object-fit: cover; border-radius: var(--radius); box-shadow: var(--shadow); animation: riseIn 0.7s ease both; }
+
+    .site-footer { padding: 40px 6vw 60px; background: #1f2f23; color: #e8f0e5; }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; align-items: start; }
+    .footer-links { display: grid; gap: 10px; }
+    .footer-contact { display: grid; gap: 8px; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header class="site-header">
+    <div class="topline">
+      <div class="brand">
+        <span class="brand-mark">GI</span>
+        <span class="brand-text">Խելացի Ջերմոց</span>
+      </div>
+
+      <nav class="main-nav">
+        <a class="nav-link" href="#home">Գլխավոր</a>
+        <a class="nav-link" href="#gardens">Խելացի ջերմոցներ</a>
+        <a class="nav-link" href="#market">Շուկա</a>
+        <a class="nav-link" href="#about">ՄԵր մասին</a>
+        <a class="nav-link" href="#news">Լուրեր</a>
+        <a class="nav-link" href="#contact">Կապ մեզ հետ</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="button-link ghost" href="#contact">Հետադարձ կապ</a>
+        <a class="button-link solid" href="#market">Պատվիրել հիմա</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="home">
+    <div class="section-inner home-hero">
+      <h1 class="home-title">Բարի գալուստ</h1>
+      <p>Խելացի ջերմոցը ապահովում է մաքուր օդ և կայուն միկրոկլիմա՝ տների և բիզնեսների համար։</p>
+      <div class="home-image" role="img" aria-label="Խելացի ջերմոց"></div>
+      <div class="cta-row">
+        <a class="button-link solid" href="#about">Տեսնել ինչպես է աշխատում</a>
+        <a class="button-link ghost" href="#gardens">Խելացի ջերմոցներ</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gardens">
+    <div class="section-inner">
+      <h1>Խելացի ջերմոցներ</h1>
+      <p>Ակտիվ կայաններ՝ Նոր Հաճն և Նոր Գեղի։ Յուրաքանչյուր կայան ապահովում է օդի մշտական վերահսկում։</p>
+      <div class="card-grid">
+        <article class="garden-card">
+          <div class="garden-image photo-crisp" style="background-image: url('https://agritechdigest.com/wp-content/uploads/2024/04/IMG_6881.png');"></div>
+          <div class="garden-body">
+            <h3>Նոր Հաճն</h3>
+            <p class="meta">Ակտիվ կայան · Օդի մշտական մոնիտորինգ</p>
+          </div>
+        </article>
+        <article class="garden-card">
+          <div class="garden-image photo-crisp" style="background-image: url('https://media.istockphoto.com/id/1796083674/vector/greenhouse-automation-systems.jpg?s=612x612&w=0&k=20&c=jPhCwY16kvlmtuIeKG22He7Ny3EuXs_2YKFVs1nJq2E=');"></div>
+          <div class="garden-body">
+            <h3>Նոր Գեղի</h3>
+            <p class="meta">Փորձնական կայան · Արտադրողականություն 24/7</p>
+          </div>
+        </article>
+      </div>
+      <h2>Տեխնոլոգիական պատկերասրահ</h2>
+      <p>Պատկերներ մեր խելացի համակարգերի, սենսորների և կառավարման միջավայրի մասին։</p>
+      <div class="photo-grid">
+        <img src="https://terraconnect.io/wp-content/uploads/2024/01/MicrosoftTeams-image-129.jpg" alt="Խելացի ջերմոց" />
+        <img src="https://climatech.live/wp-content/uploads/2025/02/Smart-Agriculture.png" alt="Խելացի գյուղատնտեսություն" />
+        <img src="https://advcloudfiles.advantech.com/cms/f31c3275-af78-45cf-9a0f-3a9762d357c6/Content/content-image-1627985071702.jpg" alt="Սենսորային վերահսկում" />
+        <img src="https://statics.mylandingpages.co/static/aaanxdmf26c522mp/image/60bfa88ac5c042928d730a36876a21a9.webp" alt="Օդի մոնիտորինգ" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="market">
+    <div class="section-inner">
+      <h1>Խելացի համակարգերի ընտրություն</h1>
+      <p>Ընտրեք լուծումը, որը լավագույնս համապատասխանում է ձեր տարածքին և կարիքներին։</p>
+      <div class="value-grid">
+        <div class="value-card">
+          <div class="value-icon icon-home"></div>
+          <h4>Home Օդային Ֆիլտր</h4>
+          <p>Մաքուր օդ տան համար</p>
+          <a class="button-link ghost" href="#contact">Պատվիրել</a>
+        </div>
+        <div class="value-card">
+          <div class="value-icon icon-pro"></div>
+          <h4>Pro Ջերմոց</h4>
+          <p>Մեծ տարածքների համար</p>
+          <a class="button-link ghost" href="#contact">Պատվիրել</a>
+        </div>
+        <div class="value-card">
+          <div class="value-icon icon-industry"></div>
+          <h4>Industrial SmartAir</h4>
+          <p>Արտադրական լուծումներ</p>
+          <a class="button-link ghost" href="#contact">Պատվիրել</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-inner">
+      <h1>Ինչպես է աշխատում համակարգը</h1>
+      <p>
+        Խելացի ջերմոցը մշտապես վերահսկում է տան ներսի օդը։ Խելացի ֆիլտրերը
+        զտում են վնասակար մասնիկները, նվազեցնում են օզոնի ազդեցությունը և
+        վերադարձնում ավելի մաքուր օդ։ Օդափոխության համակարգը պահպանում է
+        կայուն շրջանառություն, իսկ բույսերը շարունակաբար ապրում և զարգանում են
+        ջերմոցի վերահսկվող միջավայրում՝ օգնելով պահպանել բնական հավասարակշռությունը։
+      </p>
+      <div class="card-grid">
+        <article class="garden-card">
+          <div class="garden-image image-a"></div>
+          <div class="garden-body">
+            <h3>Օդի ֆիլտրում</h3>
+            <p class="meta">Սենսորային վերահսկում · Ավտոմատ ֆիլտրացիա</p>
+          </div>
+        </article>
+        <article class="garden-card">
+          <div class="garden-image image-b"></div>
+          <div class="garden-body">
+            <h3>Բույսերի շարունակական աճ</h3>
+            <p class="meta">Կայուն միկրոկլիմա · Մշտական խոնավություն</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section light" id="news">
+    <div class="section-inner">
+      <h1>Լուրեր</h1>
+      <div class="card-grid">
+        <article class="garden-card">
+          <div class="garden-image image-a"></div>
+          <div class="garden-body">
+            <h3>Նոր սենսորային համակարգ</h3>
+            <p class="meta">2026</p>
+          </div>
+        </article>
+        <article class="garden-card">
+          <div class="garden-image image-b"></div>
+          <div class="garden-body">
+            <h3>SmartAir լուծումներ բիզնեսի համար</h3>
+            <p class="meta">2026</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="section-inner">
+      <h1>Կապ մեզ հետ</h1>
+      <p>Հարցերի և համագործակցության համար կապ հաստատեք մեզ հետ։</p>
+      <div class="card-grid">
+        <article class="garden-card">
+          <div class="garden-body">
+            <h3>Էլ․ հասցե</h3>
+            <p class="meta">info@smartgreenhouse.am</p>
+          </div>
+        </article>
+        <article class="garden-card">
+          <div class="garden-body">
+            <h3>Հեռախոս</h3>
+            <p class="meta">+374 90 889898</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="brand">
+          <span class="brand-mark">GI</span>
+          <span class="brand-text">Խելացի Ջերմոց</span>
+        </div>
+        <p>©2025 Բոլոր իրավունքները պաշտպանված են</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">ՄԵր մասին</a>
+        <a href="#news">Լուրեր</a>
+        <a href="#contact">Կապ մեզ հետ</a>
+      </div>
+      <div class="footer-contact">
+        <div>info@smartgreenhouse.am</div>
+        <div>+374 90 889898</div>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>
